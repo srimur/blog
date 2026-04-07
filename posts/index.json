@@ -1,0 +1,26 @@
+[
+    {
+        "slug": "why-i-write-code-at-3am",
+        "title": "Why I Write Code at 3 AM",
+        "date": "2026-04-08",
+        "tag": "coding",
+        "excerpt": "There's a particular clarity that arrives uninvited in the small hours. The compiler doesn't judge. The terminal doesn't care about your posture. Some thoughts on flow states and midnight debugging.",
+        "readTime": "4 min read"
+    },
+    {
+        "slug": "the-attention-economy-ate-my-brain",
+        "title": "The Attention Economy Ate My Brain",
+        "date": "2026-04-05",
+        "tag": "modernity",
+        "excerpt": "We've built systems that are better at capturing human attention than humans are at directing it. What does this mean for the project of thinking clearly?",
+        "readTime": "6 min read"
+    },
+    {
+        "slug": "on-the-psychology-of-debugging",
+        "title": "On the Psychology of Debugging",
+        "date": "2026-04-01",
+        "tag": "psychology",
+        "excerpt": "Confirmation bias doesn't stop at your IDE. Why we defend buggy code like we defend bad opinions — and what cognitive science tells us about finding our own errors.",
+        "readTime": "5 min read"
+    }
+]
