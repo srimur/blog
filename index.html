@@ -6,29 +6,20 @@
     <title>The Quiet Machine — Thoughts on Code, Mind & Modernity</title>
     <meta name="description" content="A personal blog exploring coding, psychology, science, modernity, and the intellectual life.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0e0f0f;
-            --bg-card: #161818;
-            --bg-card-hover: #1c1f1f;
-            --text: #d4cfc4;
-            --text-muted: #7a756b;
-            --text-dim: #4a4640;
+            --text: #e0dbd0;
+            --text-secondary: #a39e93;
+            --text-dim: #5c574e;
             --accent: #c8a86e;
             --accent-dim: #8a7345;
-            --accent-glow: rgba(200, 168, 110, 0.08);
-            --code: #6bbd99;
-            --psych: #b07cc3;
-            --science: #5ea7d1;
-            --modernity: #d17a5e;
-            --thoughts: #7cc3a8;
-            --border: #2a2b2b;
-            --border-light: #1e1f1f;
+            --border: #252626;
             --radius: 2px;
             --font-display: 'Playfair Display', Georgia, serif;
-            --font-body: 'Source Serif 4', 'Georgia', serif;
-            --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+            --font-body: 'Libre Baskerville', Georgia, serif;
+            --font-mono: 'JetBrains Mono', 'Courier New', monospace;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -37,8 +28,8 @@
             background: var(--bg);
             color: var(--text);
             font-family: var(--font-body);
-            font-size: 17px;
-            line-height: 1.7;
+            font-size: 16px;
+            line-height: 1.75;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -47,36 +38,36 @@
             color: var(--bg);
         }
 
-        /* ── Grain overlay ── */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
-            opacity: 0.03;
+            opacity: 0.025;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
             pointer-events: none;
             z-index: 9999;
         }
 
-        /* ── Header ── */
-        .site-header {
-            border-bottom: 1px solid var(--border);
-            padding: 2.5rem 0 2rem;
-        }
-
+        /* ── Layout ── */
         .container {
-            max-width: 900px;
+            max-width: 720px;
             margin: 0 auto;
             padding: 0 2rem;
         }
 
+        /* ── Header ── */
+        .site-header {
+            border-bottom: 1px solid var(--border);
+            padding: 3rem 0 2.2rem;
+        }
+
         .site-title {
             font-family: var(--font-display);
-            font-size: 2.4rem;
+            font-size: 2.6rem;
             font-weight: 400;
             letter-spacing: -0.02em;
             color: var(--text);
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.35rem;
         }
 
         .site-title em {
@@ -86,225 +77,88 @@
 
         .site-subtitle {
             font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-muted);
+            font-size: 0.72rem;
+            color: var(--text-dim);
             letter-spacing: 0.12em;
             text-transform: uppercase;
         }
 
-        /* ── Navigation / Tags ── */
-        .tag-nav {
-            display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-            margin: 2.5rem 0 0.5rem;
-        }
-
-        .tag-btn {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.35rem 0.75rem;
-            border: none;
-            border-radius: 0;
-            background: transparent;
-            color: var(--text-dim);
-            cursor: pointer;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .tag-btn::after {
-            content: '';
-            position: absolute;
-            bottom: 2px;
-            left: 50%;
-            width: 0;
-            height: 1px;
-            background: var(--accent);
-            transition: width 0.3s ease, left 0.3s ease;
-        }
-
-        .tag-btn:hover {
-            color: var(--text-muted);
-        }
-
-        .tag-btn.active {
-            color: var(--accent);
-        }
-
-        .tag-btn.active::after {
-            width: 60%;
-            left: 20%;
-        }
-
-        .tag-btn[data-tag="coding"] { --tag-color: var(--code); }
-        .tag-btn[data-tag="psychology"] { --tag-color: var(--psych); }
-        .tag-btn[data-tag="science"] { --tag-color: var(--science); }
-        .tag-btn[data-tag="modernity"] { --tag-color: var(--modernity); }
-        .tag-btn[data-tag="thoughts"] { --tag-color: var(--thoughts); }
-
-        .tag-btn[data-tag]:hover {
-            color: var(--tag-color);
-        }
-
-        .tag-btn[data-tag].active {
-            color: var(--tag-color);
-        }
-
-        .tag-btn[data-tag].active::after {
-            background: var(--tag-color);
-        }
-
-        /* ── Post list ── */
+        /* ── Posts ── */
         .posts {
-            margin: 1rem 0 4rem;
+            padding: 1.5rem 0 5rem;
         }
 
-        /* ── Featured (latest) post ── */
-        .post-featured {
-            padding: 2.5rem 0 2.5rem;
+        .post-item {
+            padding: 2.2rem 0;
             border-bottom: 1px solid var(--border);
             cursor: pointer;
         }
 
-        .post-featured .post-tag-line {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
+        .post-item:first-child {
+            padding-top: 1.5rem;
         }
 
-        .post-featured .post-tag-word {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-
-        .post-featured .post-tag-word.coding { color: var(--code); }
-        .post-featured .post-tag-word.psychology { color: var(--psych); }
-        .post-featured .post-tag-word.science { color: var(--science); }
-        .post-featured .post-tag-word.modernity { color: var(--modernity); }
-        .post-featured .post-tag-word.thoughts { color: var(--thoughts); }
-
-        .post-featured .post-date {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            color: var(--text-dim);
-            letter-spacing: 0.04em;
-        }
-
-        .post-featured .post-title {
-            font-family: var(--font-display);
-            font-size: 2rem;
-            font-weight: 400;
-            line-height: 1.25;
-            color: var(--text);
-            margin-bottom: 0.8rem;
-            max-width: 720px;
-            transition: color 0.4s ease;
-        }
-
-        .post-featured:hover .post-title {
-            color: var(--accent);
-        }
-
-        .post-featured .post-excerpt {
-            font-family: var(--font-body);
-            font-size: 1.05rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-            max-width: 640px;
-            margin-bottom: 0.8rem;
-        }
-
-        .post-featured .post-read-time {
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            color: var(--text-dim);
-            letter-spacing: 0.06em;
-        }
-
-        /* ── Regular post entries ── */
-        .post-entry {
-            display: grid;
-            grid-template-columns: 120px 1fr;
-            gap: 1.5rem;
-            align-items: start;
-            padding: 1.6rem 0;
-            border-bottom: 1px solid var(--border-light);
-            cursor: pointer;
-        }
-
-        .post-entry:last-child {
+        .post-item:last-child {
             border-bottom: none;
         }
 
-        .post-entry-aside {
-            padding-top: 0.15rem;
-        }
-
-        .post-entry-date {
+        .post-date {
             font-family: var(--font-mono);
-            font-size: 0.68rem;
+            font-size: 0.7rem;
             color: var(--text-dim);
-            letter-spacing: 0.03em;
-            line-height: 1.5;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.7rem;
         }
 
-        .post-entry-tag {
-            font-family: var(--font-mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            margin-top: 0.3rem;
-        }
-
-        .post-entry-tag.coding { color: var(--code); }
-        .post-entry-tag.psychology { color: var(--psych); }
-        .post-entry-tag.science { color: var(--science); }
-        .post-entry-tag.modernity { color: var(--modernity); }
-        .post-entry-tag.thoughts { color: var(--thoughts); }
-
-        .post-entry-title {
+        .post-title {
             font-family: var(--font-display);
-            font-size: 1.3rem;
+            font-size: 1.65rem;
             font-weight: 400;
             line-height: 1.3;
             color: var(--text);
-            margin-bottom: 0.35rem;
-            transition: color 0.4s ease;
+            margin-bottom: 0.6rem;
+            transition: color 0.35s ease;
         }
 
-        .post-entry:hover .post-entry-title {
+        .post-item:hover .post-title {
             color: var(--accent);
         }
 
-        .post-entry-excerpt {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-            max-width: 600px;
+        .post-excerpt {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 620px;
         }
 
-        .post-entry-read-time {
+        .post-footer {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.75rem;
+        }
+
+        .post-read-time {
             font-family: var(--font-mono);
-            font-size: 0.58rem;
+            font-size: 0.62rem;
             color: var(--text-dim);
             letter-spacing: 0.04em;
-            margin-top: 0.45rem;
         }
 
-        /* ── Section divider ── */
-        .posts-older-label {
+        .post-dot {
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: var(--text-dim);
+        }
+
+        .post-tag {
             font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.16em;
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--text-dim);
-            padding: 1.8rem 0 0.4rem;
         }
 
         /* ── Single post view ── */
@@ -315,83 +169,66 @@
 
         .post-full.visible { display: block; }
         .posts-list.hidden { display: none; }
-        .tag-nav.hidden { display: none; }
 
         .back-link {
             font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-muted);
+            font-size: 0.72rem;
+            color: var(--text-dim);
             text-decoration: none;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.04em;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2.8rem;
             cursor: pointer;
-            transition: color 0.2s;
+            transition: color 0.25s;
         }
 
         .back-link:hover { color: var(--accent); }
 
-        .post-full .post-title {
-            font-family: var(--font-display);
-            font-size: 2.2rem;
-            font-weight: 400;
-            line-height: 1.25;
-            color: var(--text);
-            margin-bottom: 0.3rem;
-        }
-
-        .post-full .post-meta {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
+        .post-full .post-header {
             margin-bottom: 2.5rem;
             padding-bottom: 2rem;
             border-bottom: 1px solid var(--border);
         }
 
-        .post-full .post-date {
+        .post-full .post-title {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+        }
+
+        .post-full .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
             font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: var(--text-dim);
-            letter-spacing: 0.06em;
+            letter-spacing: 0.03em;
         }
 
-        .post-full .post-tag {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .post-full .post-tag.coding { color: var(--code); }
-        .post-full .post-tag.psychology { color: var(--psych); }
-        .post-full .post-tag.science { color: var(--science); }
-        .post-full .post-tag.modernity { color: var(--modernity); }
-        .post-full .post-tag.thoughts { color: var(--thoughts); }
-
-        .post-full .post-read-time {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: var(--text-dim);
-            letter-spacing: 0.05em;
-        }
-
+        /* ── Post body ── */
         .post-body {
-            font-size: 1.05rem;
-            line-height: 1.85;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            line-height: 1.9;
             color: var(--text);
         }
 
-        .post-body p { margin-bottom: 1.4rem; }
+        .post-body p {
+            margin-bottom: 1.5rem;
+        }
 
         .post-body h2 {
             font-family: var(--font-display);
-            font-size: 1.5rem;
+            font-size: 1.55rem;
             font-weight: 400;
             color: var(--accent);
-            margin: 2.5rem 0 1rem;
+            margin: 3rem 0 1rem;
         }
 
         .post-body h3 {
@@ -399,30 +236,30 @@
             font-size: 1.2rem;
             font-weight: 400;
             color: var(--text);
-            margin: 2rem 0 0.8rem;
+            margin: 2.2rem 0 0.8rem;
         }
 
         .post-body code {
             font-family: var(--font-mono);
-            font-size: 0.88em;
-            background: #1a1d1d;
+            font-size: 0.85em;
+            background: #161818;
             border: 1px solid var(--border);
-            padding: 0.15em 0.4em;
+            padding: 0.12em 0.4em;
             border-radius: var(--radius);
-            color: var(--code);
+            color: #8ec6a8;
         }
 
         .post-body pre {
             background: #111313;
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 1.2rem 1.5rem;
+            padding: 1.3rem 1.5rem;
             overflow-x: auto;
-            margin: 1.5rem 0;
+            margin: 1.8rem 0;
             font-family: var(--font-mono);
-            font-size: 0.85rem;
-            line-height: 1.6;
-            color: var(--text-muted);
+            font-size: 0.82rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
         }
 
         .post-body pre code {
@@ -434,14 +271,14 @@
 
         .post-body blockquote {
             border-left: 2px solid var(--accent-dim);
-            padding-left: 1.2rem;
-            margin: 1.5rem 0;
-            color: var(--text-muted);
+            padding-left: 1.3rem;
+            margin: 1.8rem 0;
+            color: var(--text-secondary);
             font-style: italic;
         }
 
         .post-body ul, .post-body ol {
-            margin: 1rem 0 1.4rem 1.5rem;
+            margin: 1rem 0 1.5rem 1.5rem;
         }
 
         .post-body li { margin-bottom: 0.4rem; }
@@ -449,13 +286,18 @@
         .post-body a {
             color: var(--accent);
             text-decoration: underline;
-            text-underline-offset: 2px;
+            text-underline-offset: 3px;
+            text-decoration-color: var(--accent-dim);
+        }
+
+        .post-body a:hover {
+            text-decoration-color: var(--accent);
         }
 
         .post-body img {
             max-width: 100%;
             border-radius: var(--radius);
-            margin: 1.5rem 0;
+            margin: 1.8rem 0;
         }
 
         /* ── Footer ── */
@@ -467,43 +309,26 @@
 
         .site-footer p {
             font-family: var(--font-mono);
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: var(--text-dim);
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
         }
 
         /* ── Empty state ── */
         .empty-state {
             text-align: center;
-            padding: 4rem 2rem;
+            padding: 5rem 2rem;
             color: var(--text-dim);
             font-family: var(--font-mono);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
         }
 
         /* ── Responsive ── */
         @media (max-width: 600px) {
-            .site-title { font-size: 1.7rem; }
-            .post-featured .post-title { font-size: 1.5rem; }
-            .container { padding: 0 1.2rem; }
-
-            .post-entry {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-
-            .post-entry-aside {
-                display: flex;
-                gap: 0.75rem;
-                align-items: center;
-                margin-bottom: 0.4rem;
-            }
-
-            .post-entry-tag {
-                margin-top: 0;
-            }
-
-            .post-full .post-title { font-size: 1.6rem; }
+            .site-title { font-size: 1.8rem; }
+            .container { padding: 0 1.3rem; }
+            .post-title { font-size: 1.35rem; }
+            .post-full .post-title { font-size: 1.7rem; }
         }
     </style>
 </head>
@@ -517,24 +342,19 @@
 </header>
 
 <main class="container">
-    <nav class="tag-nav" id="tagNav">
-        <button class="tag-btn active" data-tag="all">All</button>
-        <button class="tag-btn" data-tag="coding">Coding</button>
-        <button class="tag-btn" data-tag="psychology">Psychology</button>
-        <button class="tag-btn" data-tag="modernity">Modernity</button>
-        <button class="tag-btn" data-tag="science">Science</button>
-        <button class="tag-btn" data-tag="thoughts">Thoughts</button>
-    </nav>
-
     <section class="posts posts-list" id="postsList"></section>
 
     <article class="post-full" id="postFull">
-        <span class="back-link" id="backLink">← back to all posts</span>
-        <h2 class="post-title" id="fullTitle"></h2>
-        <div class="post-meta">
-            <span class="post-date" id="fullDate"></span>
-            <span class="post-tag" id="fullTag"></span>
-            <span class="post-read-time" id="fullReadTime"></span>
+        <span class="back-link" id="backLink">← back</span>
+        <div class="post-header">
+            <h2 class="post-title" id="fullTitle"></h2>
+            <div class="post-meta">
+                <span id="fullDate"></span>
+                <span class="post-dot"></span>
+                <span id="fullReadTime"></span>
+                <span class="post-dot"></span>
+                <span id="fullTag"></span>
+            </div>
         </div>
         <div class="post-body" id="fullBody"></div>
     </article>
@@ -542,7 +362,7 @@
 
 <footer class="site-footer">
     <div class="container">
-        <p>&copy; <span id="year"></span> The Quiet Machine. Powered by thought and static files.</p>
+        <p>&copy; <span id="year"></span> srimur</p>
     </div>
 </footer>
 
@@ -595,58 +415,29 @@ async function loadPosts() {
 
 function formatDate(d) {
     const dt = new Date(d);
-    return dt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    return dt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
 function renderPosts(posts) {
     const container = document.getElementById('postsList');
     if (posts.length === 0) {
-        container.innerHTML = '<div class="empty-state">No posts match this filter.</div>';
+        container.innerHTML = '<div class="empty-state">No posts yet.</div>';
         return;
     }
 
-    const [featured, ...rest] = posts;
-
-    let html = `
-        <div class="post-featured" onclick="openPost('${featured.slug}')">
-            <div class="post-tag-line">
-                <span class="post-tag-word ${featured.tag}">${featured.tag}</span>
-                <span class="post-date">${formatDate(featured.date)}</span>
+    container.innerHTML = posts.map(p => `
+        <div class="post-item" onclick="openPost('${p.slug}')">
+            <div class="post-date">${formatDate(p.date)}</div>
+            <h3 class="post-title">${p.title}</h3>
+            <p class="post-excerpt">${p.excerpt}</p>
+            <div class="post-footer">
+                <span class="post-read-time">${p.readTime || ''}</span>
+                <span class="post-dot"></span>
+                <span class="post-tag">${p.tag}</span>
             </div>
-            <h2 class="post-title">${featured.title}</h2>
-            <p class="post-excerpt">${featured.excerpt}</p>
-            <span class="post-read-time">${featured.readTime || ''}</span>
         </div>
-    `;
-
-    if (rest.length > 0) {
-        html += `<div class="posts-older-label">Earlier</div>`;
-        html += rest.map(p => `
-            <div class="post-entry" onclick="openPost('${p.slug}')">
-                <div class="post-entry-aside">
-                    <div class="post-entry-date">${formatDate(p.date)}</div>
-                    <div class="post-entry-tag ${p.tag}">${p.tag}</div>
-                </div>
-                <div class="post-entry-body">
-                    <h3 class="post-entry-title">${p.title}</h3>
-                    <p class="post-entry-excerpt">${p.excerpt}</p>
-                    <span class="post-entry-read-time">${p.readTime || ''}</span>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    container.innerHTML = html;
+    `).join('');
 }
-
-// ── Tag filtering ──
-document.getElementById('tagNav').addEventListener('click', e => {
-    if (!e.target.classList.contains('tag-btn')) return;
-    document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
-    e.target.classList.add('active');
-    const tag = e.target.dataset.tag;
-    renderPosts(tag === 'all' ? allPosts : allPosts.filter(p => p.tag === tag));
-});
 
 // ── Open / close post ──
 async function openPost(slug) {
@@ -657,14 +448,11 @@ async function openPost(slug) {
 
         document.getElementById('fullTitle').textContent = post.title;
         document.getElementById('fullDate').textContent = formatDate(post.date);
-        const tagEl = document.getElementById('fullTag');
-        tagEl.textContent = post.tag;
-        tagEl.className = 'post-tag ' + post.tag;
+        document.getElementById('fullTag').textContent = post.tag;
         document.getElementById('fullReadTime').textContent = readingTime(md);
         document.getElementById('fullBody').innerHTML = parseMarkdown(md);
 
         document.getElementById('postsList').classList.add('hidden');
-        document.getElementById('tagNav').classList.add('hidden');
         document.getElementById('postFull').classList.add('visible');
         window.scrollTo(0, 0);
         history.pushState({ slug }, '', `#${slug}`);
@@ -676,7 +464,6 @@ async function openPost(slug) {
 function closePost() {
     document.getElementById('postFull').classList.remove('visible');
     document.getElementById('postsList').classList.remove('hidden');
-    document.getElementById('tagNav').classList.remove('hidden');
     history.pushState({}, '', window.location.pathname);
 }
 
